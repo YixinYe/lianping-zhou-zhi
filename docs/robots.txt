@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yixinye.github.io/lianping-zhou-zhi/sitemap.xml

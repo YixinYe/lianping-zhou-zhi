@@ -1,0 +1,4 @@
+# 大文件在 GitHub Releases 分发，不进普通 Git 历史
+/annotated-edition/pdf/合订本/*.pdf
+/sources/release-assets/
+.DS_Store
