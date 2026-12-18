@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 S = Path(__file__).resolve().parent
 ROOT = S.parent
-MD = ROOT/'annotated-edition/md'
+MD = ROOT/'GPT/md'
 ap=argparse.ArgumentParser(description='生成《连平州志》静态阅读页。默认仅作本地预览。')
 ap.add_argument('--out', type=Path, required=True)
 ap.add_argument('--base', help='公开阅读站的实际 HTTPS URL；不提供时为不收录的预览')
@@ -22,7 +22,7 @@ BASE=args.base.rstrip('/')+'/' if args.base else ''
 REPO=args.repository.rstrip('/') if args.repository else ''
 T='连平州志'
 HOME_T='连平州志（雍正本）：原书影像、白话译注与 PDF 下载'
-HOME_DESC='广东河源连平县地方志《连平州志》（雍正本）全十卷，含原书影像、白话译文、点校原文与今注。按章在线阅读，附原始参考资料。'
+HOME_DESC='广东河源连平县地方志《连平州志》（雍正本）全十卷，含原书影像、白话译文、点校原文与今注。此阅读页展示 GPT 版，附原始参考资料。'
 H=html.escape
 q=lambda s:quote(str(s),safe='/._-')
 shutil.copytree(S/'assets',OUT/'assets',dirs_exist_ok=True)
@@ -52,9 +52,9 @@ def page(path,title,desc,prefix,content):
 <link rel="stylesheet" href="{prefix}assets/reader.css"></head>
 <body id="top"><a class="skip" href="#main">跳到正文</a>
 <header class="bar"><div class="wrap"><a class="brand" href="{prefix}index.html">连平州志</a>
-<nav aria-label="网站导航"><a href="{prefix}index.html#contents">全书目录</a><a href="{prefix}downloads/index.html">原书与下载</a></nav></div></header>
+<nav aria-label="网站导航">{f'<a href="{H(REPO)}#选择译本">选择译本</a>' if REPO else ""}<a href="{prefix}index.html#contents">全书目录</a><a href="{prefix}downloads/index.html">原书与下载</a></nav></div></header>
 {content}
-<footer class="footer"><div class="wrap">清 · 卢廷俊重修《连平州志》　｜　白话译注与底本书影　<a href="{prefix}downloads/index.html#edition">整理说明</a></div></footer>
+<footer class="footer"><div class="wrap">清 · 卢廷俊重修《连平州志》　｜　GPT 版译注与底本书影　<a href="{prefix}downloads/index.html#edition">整理说明</a></div></footer>
 </body></html>'''
  f=OUT/path;f.parent.mkdir(parents=True,exist_ok=True);f.write_text(code,encoding='utf8')
 
@@ -72,7 +72,7 @@ assert (OUT/map_original).is_file()
 home=f'''<main id="main">
 <div class="wrap"><section class="hero">
 <div><p class="eyebrow">广东河源 · 连平地方志</p><h1>连平州志</h1>
-<p class="subtitle">雍正本 · 白话译注与原书影像</p>
+<p class="subtitle">雍正本 · GPT 白话译注与原书影像</p>
 <p class="lead">从设州、筑城到山川风俗，用今天读得懂的文字读一部清代地方志。全书十卷，正文可搜索，每章配有能放大查看的原刻书影。</p>
 <div class="links"><a class="cta primary" href="#contents">按卷阅读</a><a class="cta" href="downloads/index.html">原书与下载</a></div>
 </div><figure><a href="{q(map_original)}" aria-label="查看州城全图大图"><img src="{q(map_original)}" alt="清代《连平州志》所绘连平州城图，图上标有城门、街道和山水"></a><figcaption>卷一《州城全图》 · 原刻书影</figcaption></figure>

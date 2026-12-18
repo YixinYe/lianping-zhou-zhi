@@ -27,4 +27,4 @@ python3 website/build.py --out /tmp/lianping-pages-release \
 
 ## 更新
 
-编辑 `annotated-edition/md/章节/` 和对应 `annotated-edition/md/原图/` 后重建；章节地址由文件名前的序号确定，勿随意重排已发布的序号。
+编辑 `GPT/md/章节/` 和对应 `GPT/md/原图/` 后重建；章节地址由文件名前的序号确定，勿随意重排已发布的序号。
