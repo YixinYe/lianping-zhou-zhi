@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 S = Path(__file__).resolve().parent
 ROOT = S.parent
-ap=argparse.ArgumentParser(description='生成《连平州志》静态阅读页（GPT 版在站点根路径，Muse 版在 claude/ 子路径）。默认仅作本地预览。')
+ap=argparse.ArgumentParser(description='生成《连平州志》静态阅读页（GPT 版在站点根路径，Muse 版在 muse/ 子路径）。默认仅作本地预览。')
 ap.add_argument('--out', type=Path, required=True)
 ap.add_argument('--base', help='公开阅读站的实际 HTTPS URL；不提供时为不收录的预览')
 ap.add_argument('--repository', help='已确认的 GitHub 仓库 HTTPS URL；仅公开构建使用')
@@ -27,7 +27,7 @@ sitemap=[]
 EDITIONS=[
  dict(key='gpt',name='GPT',md=ROOT/'GPT/md',prefix='',expected=80,
       home_title='连平州志（雍正本）：原书影像、白话译注与 PDF 下载',
-      home_desc='广东河源连平县地方志《连平州志》（雍正本）全十卷，含原书影像、白话译文、点校原文与今注。此阅读页展示 GPT 版，附原始参考资料。Muse 版见 claude/ 子路径。',
+      home_desc='广东河源连平县地方志《连平州志》（雍正本）全十卷，含原书影像、白话译文、点校原文与今注。此阅读页展示 GPT 版，附原始参考资料。Muse 版见 muse/ 子路径。',
       subtitle='雍正本 · GPT 白话译注与原书影像',
       lead='从设州、筑城到山川风俗，用今天读得懂的文字读一部清代地方志。全书十卷，正文可搜索，每章配有能放大查看的原刻书影。',
       map_original='plates/issue-04/州城全图.jpg',map_caption='卷一《州城全图》 · 原刻书影',
@@ -36,7 +36,7 @@ EDITIONS=[
              (10,'看清代州城图','把城门、街道和山水放回一张原图上看。'),
              (67,'物产与地方古迹','看旧志怎样记录田间草木、鱼虫和乡里传闻。')],
       chapter_desc='{part}《{title}》：连平州志白话译注、点校原文及对应底本书影。'),
- dict(key='Muse',name='Muse',md=ROOT/'Muse/md',prefix='claude/',expected=90,
+ dict(key='Muse',name='Muse',md=ROOT/'Muse/md',prefix='muse/',expected=90,
       home_title='连平州志（雍正本）· Muse 版：校注今译与原书影像',
       home_desc='广东河源连平县地方志《连平州志》（雍正本）全十卷 Muse 版校注今译：原文点校、注释、现代汉语译文与按语对照，附图版书影。',
       subtitle='雍正本 · Muse 校注今译与原书影像',

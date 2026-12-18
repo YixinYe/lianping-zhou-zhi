@@ -7,9 +7,9 @@
 | 版本 | 在线阅读 | Markdown | PDF | 状态 |
 | --- | --- | --- | --- | --- |
 | **[GPT 版](GPT/README.md)** | [网页阅读](https://yixinye.github.io/lianping-zhou-zhi/) | [分章目录](GPT/md/README.md) · [合订本](GPT/md/连平州志译注-合订本.md) | [分章目录](GPT/pdf/README.md) · [合订本下载](GPT/pdf/合订本/README.md) | 已收录，全十卷 |
-| **[Muse 版](Claude/README.md)** | [网页阅读](https://yixinye.github.io/lianping-zhou-zhi/claude/) | [分章目录](Claude/md/README.md) · [合订本](Claude/md/连平州志译注-合订本.md) | [分章目录](Claude/pdf/README.md) · [合订本下载](Claude/pdf/合订本/README.md) | 已收录，全十卷 |
+| **[Muse 版](Claude/README.md)** | [网页阅读](https://yixinye.github.io/lianping-zhou-zhi/muse/) | [分章目录](Claude/md/README.md) · [合订本](Claude/md/连平州志译注-合订本.md) | [分章目录](Claude/pdf/README.md) · [合订本下载](Claude/pdf/合订本/README.md) | 已收录，全十卷 |
 
-两套译本都有独立的网页阅读入口：GPT 版在站点根路径，Muse 版在 [`claude/`](https://yixinye.github.io/lianping-zhou-zhi/claude/) 子路径，互不覆盖。
+两套译本都有独立的网页阅读入口：GPT 版在站点根路径，Muse 版在 [`muse/`](https://yixinye.github.io/lianping-zhou-zhi/muse/) 子路径，互不覆盖。
 
 ## 原书影像与参考资料
 
