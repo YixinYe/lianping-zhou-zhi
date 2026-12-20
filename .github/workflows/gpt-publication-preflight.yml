@@ -1,0 +1,18 @@
+name: GPT edition publication preflight
+on:
+  push:
+    branches: ["publish/gpt-v1.1.0"]
+    paths: [".github/workflows/gpt-publication-preflight.yml"]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.repository == 'YixinYe/lianping-zhou-zhi' && github.ref == 'refs/heads/publish/gpt-v1.1.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify source-release downloads without writing to the repository
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --range 0-4 --output header 'https://github.com/YixinYe/lianping-zhou-zhi/releases/download/v1.0.0/lianping-zhou-zhi-annotated.pdf'
+          test "$(head -c 5 header)" = '%PDF-'
