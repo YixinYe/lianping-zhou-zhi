@@ -1,0 +1,6 @@
+{
+  "tag": "claude-edition-v1.1.0",
+  "base": "4b72bdd7000325dd2f7926d09996c49fcc050833",
+  "profile": "claude-v110",
+  "editorial_patch_sha256": "c92eb8a55aef6503e626e9257ef61844ec01dbeb29462d13fa66af4b15fd5ead"
+}
