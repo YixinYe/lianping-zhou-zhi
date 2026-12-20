@@ -31,7 +31,7 @@ jobs:
           test "$tag" = claude-edition-v1.1.0
           test "$GITHUB_REF" = "refs/heads/publish/claude-v1.1.0"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk
+          sudo apt-get install -y -qq fonts-noto-cjk pandoc
           python3 -m venv "$RUNNER_TEMP/lp-claude-venv"
           "$RUNNER_TEMP/lp-claude-venv/bin/pip" install --disable-pip-version-check 'markdown==3.7' 'weasyprint==70.0' 'PyMuPDF==1.26.6'
           printf '%s\n' "$RUNNER_TEMP/lp-claude-venv/bin" >> "$GITHUB_PATH"
