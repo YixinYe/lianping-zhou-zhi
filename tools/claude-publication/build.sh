@@ -20,4 +20,3 @@ with ZipFile(Path(__import__('os').environ['CLAUDE_ASSETS']) / 'lianping-zhou-zh
             z.write(f, f.relative_to(root).as_posix())
 PY
 (cd "$assets" && sha256sum lianping-zhou-zhi-claude-edition-v1.1.0.pdf lianping-zhou-zhi-claude-markdown-with-images.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
-ls -la "$assets" Claude/pdf/章节
