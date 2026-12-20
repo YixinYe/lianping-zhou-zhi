@@ -170,11 +170,11 @@ palace='https://commons.wikimedia.org/wiki/File:GGZBCK188_%E9%96%8B%E5%BB%BA%E7%
 
 def build_downloads(ed):
  if ed['key']=='gpt':
-  release=(f'<p><a class="cta primary" href="{H(REPO)}/releases/latest">下载译注 PDF 和原图包</a> <a class="cta" href="{H(REPO)}/tree/main/sources">查看全部原始参考文件</a></p>' if REPO else '<p class="muted">预览版：译注合订本已另行交付。GitHub 下载入口将在公开发布时接入；原始影像仍可通过下方资料来源查看。</p>')
-  edition='''<h2 id="edition">整理说明</h2><p>原书由卢廷俊重修，颜希圣、何深纂修。依卷末《附刻捐梓姓氏》所记，书稿约于雍正八年（1730）定稿，至雍正十年（1732）冬刊刻告竣。卷二《山川》原刻有缺，卷七《名宦》末有断句，照录不补。</p>
+  release=(f'<p><a class="cta primary" href="{H(REPO)}/releases/tag/v1.1.0">下载译注 PDF 和原图包</a> <a class="cta" href="{H(REPO)}/tree/main/sources">查看全部原始参考文件</a></p>' if REPO else '<p class="muted">预览版：译注合订本已另行交付。GitHub 下载入口将在公开发布时接入；原始影像仍可通过下方资料来源查看。</p>')
+  edition='''<h2 id="edition">整理说明</h2><p>原书由卢廷俊重修，颜希圣、何深纂修。卷末《附列捐梓姓氏》记辛亥（1731）春始谋开雕、历冬告竣；原刊未载完工年干支。卷二《山川》原刻有缺，卷七《名宦》末有断句，照录不补。</p>
 <p>本译注由 AI 辅助校录、转译和整理。引用时建议回看底本书影，并按原书卷次、篇名和叶码定位。</p>'''
  else:
-  release=(f'<p><a class="cta primary" href="{H(REPO)}/tree/main/Muse/pdf">下载 Muse 版分卷 PDF</a> <a class="cta" href="{H(REPO)}/releases/latest">合订本 PDF（Releases）</a> <a class="cta" href="{H(REPO)}/tree/main/sources">查看全部原始参考文件</a></p>' if REPO else '<p class="muted">预览版：Muse 版分卷 PDF 与合订本在仓库 Muse/pdf/ 下，合订本随 GitHub Releases 提供。原始影像仍可通过下方资料来源查看。</p>')
+  release=(f'<p><a class="cta primary" href="{H(REPO)}/tree/main/Muse/pdf">下载 Muse 版分卷 PDF</a> <a class="cta" href="{H(REPO)}/releases">历次发行版（Releases）</a> <a class="cta" href="{H(REPO)}/tree/main/sources">查看全部原始参考文件</a></p>' if REPO else '<p class="muted">预览版：Muse 版分卷 PDF 与合订本在仓库 Muse/pdf/ 下，合订本随 GitHub Releases 提供。原始影像仍可通过下方资料来源查看。</p>')
   edition='''<h2 id="edition">整理说明</h2><p>原书由卢廷俊重修，颜希圣、何深纂修，雍正八年（1730）刊。本版为 Muse 整理的校注今译本：原文点校、注释、现代汉语译文与按语逐篇对照，图版置于卷首，各卷卷末附影印原页。</p>
 <p>主要底本为雍正刊本影印本（整本扫描 354 页），1980 年油印本卷一互校。旧叙三、四两叶在影印本中缺失，油印本同缺，林一柱序后半未补，书中已标明。疑字保留原字注存疑，漫漶以 □ 标示，误刻出校记，数字不合处标注不擅改，地名对不上今址者注“今址待考”。</p>
 <p>引用时建议回看底本书影，并按原书卷次、篇名和叶码定位。</p>'''

@@ -8,7 +8,7 @@
 |---|---:|---:|---|---|---|
 | 《（雍正）连平州志》雍正八年刻本 | 354 | 133.80 | [文件页](https://commons.wikimedia.org/wiki/File:%EF%BC%88%E9%9B%8D%E6%AD%A3%EF%BC%89%E9%80%A3%E5%B9%B3%E5%B7%9E%E5%BF%97_-_%E9%9B%8D%E6%AD%A3%E5%85%AB%E5%B9%B4_(1730).pdf) | [原件](https://upload.wikimedia.org/wikipedia/commons/7/75/%EF%BC%88%E9%9B%8D%E6%AD%A3%EF%BC%89%E9%80%A3%E5%B9%B3%E5%B7%9E%E5%BF%97_-_%E9%9B%8D%E6%AD%A3%E5%85%AB%E5%B9%B4_%281730%29.pdf) | [完整 PDF](https://github.com/YixinYe/lianping-zhou-zhi/releases/download/v1.0.0/yongzheng-lianping-original.pdf) |
 
-中国国家图书馆藏影像。Commons 文件页题为雍正八年（1730）、刻本、十卷，并记卷十后附捐姓名。原书的编修与刊刻过程可以另参卷末〈附刻捐梓姓氏〉；文件题名所用年份照录，不用它覆盖原书的时间记载。Commons 标记 **PD-scan (PD-old)**。
+中国国家图书馆藏影像。Commons 文件页题为雍正八年（1730）、刻本、十卷，并记卷十后附捐姓名。原书的编修与刊刻过程可以另参卷末〈附列捐梓姓氏〉；文件题名所用年份照录，不用它覆盖原书的时间记载。Commons 标记 **PD-scan (PD-old)**。
 
 ## 二、国家图书馆 1980 年油印本：十卷排录与八份高清
 

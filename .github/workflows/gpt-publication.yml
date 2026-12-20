@@ -1,0 +1,48 @@
+name: Publish verified GPT edition
+on:
+  push:
+    branches: ['publish/gpt-v*']
+    paths:
+      - tools/gpt-publication/request.json
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lianping-gpt-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'YixinYe/lianping-zhou-zhi' && startsWith(github.ref, 'refs/heads/publish/gpt-v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout approved edition branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Validate request and install rendering dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          profile=$(jq -er .profile tools/gpt-publication/request.json)
+          tag=$(jq -er .tag tools/gpt-publication/request.json)
+          test "$profile" = gpt-v110
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF" = "refs/heads/publish/gpt-$tag"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk pandoc python3-venv
+          python3 -m venv "$RUNNER_TEMP/lp-gpt-venv"
+          "$RUNNER_TEMP/lp-gpt-venv/bin/pip" install --disable-pip-version-check 'PyMuPDF==1.26.6' 'fonttools==4.61.1'
+          printf '%s\n' "$RUNNER_TEMP/lp-gpt-venv/bin" >> "$GITHUB_PATH"
+      - name: Apply the approved editorial changes and build reading pages
+        shell: bash
+        run: bash tools/gpt-publication/stage.sh
+      - name: Build and verify the 80 chapters and archive
+        shell: bash
+        run: bash tools/gpt-publication/build.sh
+      - name: Publish verified PDF and Markdown files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/gpt-publication/publish.sh

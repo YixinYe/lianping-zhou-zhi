@@ -1,0 +1,6 @@
+{
+  "tag": "v1.1.0",
+  "base": "ab8c0c57a2f4d71523dbbeb7ff97a9f4a083fd4e",
+  "profile": "gpt-v110",
+  "editorial_patch_sha256": "041fb393100d7b0ce790de6bf1d1a7a2582502dedcb1d3ddc3b8b0be5fca4226"
+}
