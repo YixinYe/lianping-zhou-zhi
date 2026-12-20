@@ -1,0 +1,48 @@
+name: Publish verified Muse edition
+on:
+  push:
+    branches: ['publish/claude-v*']
+    paths:
+      - tools/claude-publication/request.json
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lianping-claude-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'YixinYe/lianping-zhou-zhi' && startsWith(github.ref, 'refs/heads/publish/claude-v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout approved edition branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Validate request and install rendering dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          profile=$(jq -er .profile tools/claude-publication/request.json)
+          tag=$(jq -er .tag tools/claude-publication/request.json)
+          test "$profile" = claude-v110
+          test "$tag" = claude-edition-v1.1.0
+          test "$GITHUB_REF" = "refs/heads/publish/claude-v1.1.0"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk pandoc
+          python3 -m venv "$RUNNER_TEMP/lp-claude-venv"
+          "$RUNNER_TEMP/lp-claude-venv/bin/pip" install --disable-pip-version-check 'markdown==3.7' 'weasyprint==70.0' 'PyMuPDF==1.26.6'
+          printf '%s\n' "$RUNNER_TEMP/lp-claude-venv/bin" >> "$GITHUB_PATH"
+      - name: Apply the approved editorial changes and build reading pages
+        shell: bash
+        run: bash tools/claude-publication/stage.sh
+      - name: Build and verify volume PDFs and archive
+        shell: bash
+        run: bash tools/claude-publication/build.sh
+      - name: Publish verified PDF and Markdown files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/claude-publication/publish.sh
